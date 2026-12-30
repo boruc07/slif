@@ -91,29 +91,6 @@ the bottom lets you try a change before relying on it. Settings → AI picks the
   versions may work, but haven't been tried.
 - There is no history. Undo (⌘Z) right after an edit.
 
-## Troubleshooting
-
-| Problem | Fix |
-|---|---|
-| Shortcuts do nothing, or Slif asks for Accessibility again | Remove Slif from the Accessibility list and add it again |
-| Slif asks to use your Keychain after an update | That is it reading your own API key: enter your Mac password and choose Always Allow |
-| That happens after every update | Create a free certificate: Xcode → Settings → Accounts, add your Apple ID, then Manage Certificates → Apple Development. Build again |
-| "xcodebuild" or licence errors while building | Open Xcode once, or run `sudo xcodebuild -license` |
-| A shortcut is taken by another app | Change it in Settings → General |
-| Text is pasted below the original in Notion | Select text within a single line |
-
-## How it works (if you're new to Mac apps)
-
-- `Package.swift` lists what gets built. There is no Xcode project file.
-- `Sources/Slif` is the app: menu bar icon, shortcuts, windows. It copies your selection (⌘C),
-  asks Claude, pastes the result (⌘V) and puts your old clipboard back.
-- `Sources/SlifCore` is the logic with no UI: your prompt, the Claude call, and `RichText`, which
-  swaps formatting for numbered markers so the AI can't damage links, bold text or mentions.
-  `Slack.swift` does the same for Slack, which uses its own format instead of HTML.
-- `swift run SlifChecks` runs the tests.
-- `swift run ClipDump` shows what an app puts on the clipboard. Use it with test messages only.
-- `design/mockup.html` is the approved design.
-
 ## Privacy
 
 Only the text you run it on (and your prompt settings) is sent to Anthropic. No history is kept.
