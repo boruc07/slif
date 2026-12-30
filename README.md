@@ -91,6 +91,17 @@ the bottom lets you try a change before relying on it. Settings → AI picks the
   versions may work, but haven't been tried.
 - There is no history. Undo (⌘Z) right after an edit.
 
+## Speed and cost
+
+To measure it with your own key, after installing:
+
+```bash
+~/Applications/Slif.app/Contents/MacOS/Slif --bench
+```
+
+This only shows an estimate. Add `--run` to send the made-up test messages and get time, tokens and
+cost for each model.
+
 ## Privacy
 
 Only the text you run it on (and your prompt settings) is sent to Anthropic. No history is kept.

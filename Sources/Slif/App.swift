@@ -7,6 +7,9 @@ struct SlifApp {
     static func main() {
         MainActor.assumeIsolated {
             let app = NSApplication.shared
+            if CommandLine.arguments.contains("--bench") {
+                return Bench.run(send: CommandLine.arguments.contains("--run"))
+            }
             if let i = CommandLine.arguments.firstIndex(of: "--snapshot"), i + 1 < CommandLine.arguments.count {
                 return Snapshot.write(to: CommandLine.arguments[i + 1])
             }
