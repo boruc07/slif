@@ -319,6 +319,19 @@ slackInOut("Slack list from a sentence", #"{"insert":"get milk and eggs"}"#, see
 check(Prompts.standard.system(for: .flow, protected: false).contains("not a proofread"), "Better flow is told to rewrite")
 check(!Prompts.standard.system(for: .fix, protected: false).contains("not a proofread"), "Fix stays restrained")
 
+check(Prompts.standard.system(for: .fix, protected: false).contains("mistakes, not style"), "Fix is told what is never style")
+check(!Prompts.standard.system(for: .concise, protected: false).contains("mistakes, not style"), "other types are left alone")
+var habitual = Prompts.standard
+habitual.habits = [.noFinalPeriod]
+let toned = try! Job(text: "hi there", requested: .flow, instruction: "Professional", prompts: habitual).system
+check(toned.contains("habits still apply") && toned.components(separatedBy: "Do not add a period").count == 3, "habits survive an instruction")
+check(!(try! Job(text: "hi there", requested: .flow, instruction: "Professional", prompts: .standard).system.contains("habits still apply")), "no habits, no reminder")
+
+let strict = try! Job(text: "helo there", requested: .fix, prompts: .standard)
+do { _ = try strict.finish("I changed helo to hello, because it was misspelled. Here is the message:\n\nhello there"); check(false, "Fix refuses added notes") }
+catch { check(error as? Job.Failure == .addedText, "Fix refuses added notes") }
+check((try? strict.finish("Hello there"))??.edited.plain == "Hello there", "a normal fix still passes")
+
 // Optional: round-trip a real sample captured with ClipDump.  SLIF_SAMPLE=probe/slack.txt
 if let path = ProcessInfo.processInfo.environment["SLIF_SAMPLE"],
    let dump = try? String(decoding: Data(contentsOf: URL(fileURLWithPath: path)), as: UTF8.self),

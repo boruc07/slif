@@ -20,12 +20,13 @@ func looksLikeMarker(_ text: String) -> Bool {
 /// what to send to the AI, and what to do with its answer.
 public struct Job {
     public enum Failure: LocalizedError, Equatable {
-        case unreadableFormatting, lostFormatting, noInstructions
+        case unreadableFormatting, lostFormatting, noInstructions, addedText
         public var errorDescription: String? {
             switch self {
             case .unreadableFormatting: "Couldn't read the formatting, text unchanged"
             case .lostFormatting: "Couldn't keep the formatting, text unchanged"
             case .noInstructions: "This type has no instructions yet"
+            case .addedText: "Claude added extra text, nothing changed"
             }
         }
     }
@@ -69,6 +70,11 @@ public struct Job {
             the ones about length, wording, structure and adding content. Make sure the change it asks for is \
             clearly visible. Do not answer "\(nothingToChange)". Still return only the edited message.
             """
+            // Your writing habits are how you write, so an instruction about tone doesn't drop them.
+            if !prompts.habits.isEmpty {
+                system += "\n\nThe author's writing habits still apply, unless the instruction itself asks otherwise:\n"
+                    + Habit.allCases.filter(prompts.habits.contains).map { "* " + $0.rule }.joined(separator: "\n")
+            }
         }
         self.mode = mode
         self.system = system
@@ -87,6 +93,8 @@ public struct Job {
             if !hadKeyword { return nil }
             answer = message   // nothing to fix, but the "bf" keyword still has to go
         }
+        // Fixing typos barely changes the length. Much longer means notes or a reply crept in.
+        if mode.id == Mode.fix.id, instruction.isEmpty, answer.count > message.count * 3 / 2 + 40 { throw Failure.addedText }
         if let slack {
             guard let rebuilt = slack.rebuild(answer) else { throw Failure.lostFormatting }
             let custom = Slack.pack([("public.utf8-plain-text", rebuilt.plain), ("slack/texty", rebuilt.texty)])
@@ -111,6 +119,9 @@ public struct Job {
             // Nothing to change is a fine answer, unless you asked for something.
             if instruction.isEmpty { return nil }
             correction = "Your previous answer left the message unchanged. Apply the instruction now."
+        } catch Failure.addedText {
+            notes("the answer had extra text")
+            correction = "Your previous answer added text that is not part of the message. Return only the corrected message."
         } catch Failure.lostFormatting {
             let broken = markerProblem(first)
             notes("formatting markers broken: \(broken)")

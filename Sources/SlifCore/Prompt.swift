@@ -158,13 +158,26 @@ public struct Prompts: Codable, Equatable, Sendable {
         Rules
         \(allRules)
         """
+        if mode.id == Mode.fix.id || mode.id == Mode.flow.id {
+            // A small model reads "keep the style" as leaving these alone.
+            s += """
+
+
+            These are mistakes, not style, so always correct them, however casual the message:
+            * Names of people, countries, languages, companies, products, days and months start with a capital \
+            letter (write Spain, Java and Slack, never spain, java or slack)
+            * Missing apostrophes, and missing accented letters in any language (write dziękuję, never dziekuje)
+            Correct them silently. Return only the message, with no notes about what you changed
+            """
+        }
         if mode.id == Mode.flow.id {
             // Most rules above are about restraint, and a small model then returns the text as it was.
             s += """
 
 
             This is a rewrite, not a proofread. Rework sentences, word order and transitions wherever it would \
-            read more smoothly, even where nothing is wrong, and fix every error on the way. The rules about \
+            read more smoothly, even where nothing is wrong, and fix every error on the way, including capital \
+            letters at the start of sentences. The rules about \
             keeping the author's voice, vocabulary and length limit how you rewrite, not whether you do. Return \
             the text unchanged only if it truly could not read better.
             """
