@@ -20,7 +20,18 @@ enum Bench {
         Thursday is at 10 not 2 as before. I can prepare the slides but i need the numbers until wednesday evening, \
         otherwise we will have to show the old ones and explain why they are not updated
         """
-        return [("short", short), ("medium", medium), ("long", [medium, medium, medium, medium].joined(separator: "\n\n"))]
+        // Four different paragraphs: repeated ones invite the model to merge them.
+        let long = [medium, """
+        about the budget, i checked with finance and they says we can only spend half of it this quarter. The rest \
+        is moved to april, so we have to decide what is more important, the new servers or the training for the team
+        """, """
+        one more thing, Anna will be on holiday from friday until the 12th so if you need something from her please \
+        ask before. I already asked her to send the access list but she didnt answered yet, I will remind her tomorrow
+        """, """
+        last, the office will be closed on monday because of the electricity works. Everyone can work from home, \
+        just remember to take you laptop on friday. If somebody can not, let me know and we will find a other place
+        """].joined(separator: "\n\n")
+        return [("short", short), ("medium", medium), ("long", long)]
     }()
 
     @MainActor
@@ -57,8 +68,10 @@ enum Bench {
 
     private static func measure(key: String, prompts: Prompts, modes: [Mode]) async {
         var total = 0.0
-        print("model,effort,type,size,seconds,input_tokens,output_tokens,dollars")
-        for setup in setups {
+        // "kept" is the length of the answer compared with the message: far below 1 means text was dropped.
+        print("model,effort,type,size,seconds,input_tokens,output_tokens,dollars,kept")
+        let only = CommandLine.arguments.firstIndex(of: "--only").flatMap { CommandLine.arguments.dropFirst($0 + 1).first }
+        for setup in setups where only.map(setup.model.contains) ?? true {
             let claude = Claude(apiKey: key, model: setup.model, effort: setup.effort)
             for mode in modes {
                 for sample in samples {
@@ -68,12 +81,12 @@ enum Bench {
                         let start = Date()
                         let (data, response) = try await URLSession.shared.data(for: request)
                         let seconds = Date().timeIntervalSince(start)
-                        _ = try Claude.parse(status: (response as? HTTPURLResponse)?.statusCode ?? 0, data: data)
+                        let answer = try Claude.parse(status: (response as? HTTPURLResponse)?.statusCode ?? 0, data: data)
                         let usage = (try JSONSerialization.jsonObject(with: data) as? [String: Any])?["usage"] as? [String: Any]
                         let input = usage?["input_tokens"] as? Int ?? 0, output = usage?["output_tokens"] as? Int ?? 0
                         let dollars = cost(setup.model, Double(input), Double(output))
                         total += dollars
-                        print("\(label),\(String(format: "%.2f", seconds)),\(input),\(output),\(String(format: "%.6f", dollars))")
+                        print("\(label),\(String(format: "%.2f", seconds)),\(input),\(output),\(String(format: "%.6f", dollars)),\(String(format: "%.2f", Double(answer.count) / Double(sample.text.count)))")
                     } catch {
                         print("\(label),failed: \(error.localizedDescription)")
                     }
