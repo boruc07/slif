@@ -3,7 +3,7 @@
 A tiny macOS menu bar app that fixes or rewrites the text you are typing, in place.
 Select, press a shortcut, done. You bring your own Claude API key.
 
-![A message before and after Fix, next to the Slif menu](docs/screenshot.png)
+![The Slif menu open over a Slack message](docs/menu.png)
 
 - **Fast:** one shortcut, and the text is replaced where you typed it
 - **Keeps your formatting:** bold, italics, links, lists, mentions and code stay as they were.
@@ -113,7 +113,6 @@ the bottom lets you try a change before relying on it. Settings → AI picks the
 - `swift run SlifChecks` runs the tests.
 - `swift run ClipDump` shows what an app puts on the clipboard. Use it with test messages only.
 - `design/mockup.html` is the approved design.
-- `docs/screenshot.png` is drawn by the app itself (see `Snapshot.swift`), so it can be remade after a change.
 
 ## Privacy
 

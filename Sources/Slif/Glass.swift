@@ -90,7 +90,6 @@ private struct GlyphShape: Shape {
 
 /// A sheet of frosted glass: system blur, a faint white sheen, a bright edge and a soft shadow.
 struct GlassSurface: View {
-    @MainActor static var forPicture = false
     let radius: CGFloat
     @Environment(\.colorScheme) private var scheme
 
@@ -104,8 +103,7 @@ struct GlassSurface: View {
                 .shadow(color: .black.opacity(small ? 0.18 : 0.24), radius: small ? 8 : 14, y: small ? 3 : 8)
                 .overlay(shape.blendMode(.destinationOut))
                 .compositingGroup()
-            // The system blur can't be drawn into a picture, so pictures show the tint alone.
-            if !GlassSurface.forPicture { Frost(radius: radius) }
+            Frost(radius: radius)
             // The tint that keeps text readable whatever is behind the glass.
             shape.fill(light ? Color(light: 0xf4f3f7, dark: 0xf4f3f7).opacity(0.68)
                              : Color(light: 0x3b3944, dark: 0x3b3944).opacity(0.68))

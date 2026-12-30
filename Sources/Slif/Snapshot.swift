@@ -23,7 +23,6 @@ enum Snapshot {
         save(guide, to: "\(folder)/guide.png")
 
         loading(to: folder)
-        readme(to: folder)
         let typed = PanelModel()
         typed.reset(scope: "Whole message")
         typed.instruction = "Friendlier"
@@ -65,42 +64,6 @@ enum Snapshot {
             view.frame.size = view.fittingSize
             save(view, to: "\(folder)/\(name).png")
         }
-    }
-
-    /// The picture at the top of the README.
-    private static func readme(to folder: String) {
-        GlassSurface.forPicture = true
-        defer { GlassSurface.forPicture = false }
-        let model = PanelModel()
-        model.reset(scope: "Whole message")
-        func message(_ title: String, _ text: String, _ tint: Color) -> some View {
-            VStack(alignment: .leading, spacing: 8) {
-                Text(title).font(.system(size: 12, weight: .semibold)).foregroundStyle(tint)
-                Text(text).font(.system(size: 15)).foregroundStyle(Color(white: 0.15)).lineSpacing(4)
-                    .fixedSize(horizontal: false, vertical: true)
-            }
-            .padding(18)
-            .frame(width: 370, alignment: .leading)
-            .background(.white, in: RoundedRectangle(cornerRadius: 14))
-            .shadow(color: .black.opacity(0.1), radius: 12, y: 5)
-        }
-        let picture = HStack(spacing: 24) {
-            VStack(alignment: .leading, spacing: 2) {
-                message("Before", "hey, i think its ready but we should of tested it more. can you take a look when you will have a moment?", Color(white: 0.5))
-                    .padding(.horizontal, LabelView.margin)
-                LabelView(state: .done(.fix, "3 fixes"))
-                message("After  ⌃⌥F", "Hey, I think it's ready but we should have tested it more. Can you take a look when you have a moment?", Mode.fix.color)
-                    .padding(.horizontal, LabelView.margin)
-            }
-            PanelView(model: model, choose: { _ in })
-        }
-        .padding(24)
-        .background(LinearGradient(colors: [Color(red: 0.86, green: 0.83, blue: 0.93), Color(red: 0.97, green: 0.88, blue: 0.86),
-                                            Color(red: 0.83, green: 0.90, blue: 0.95)], startPoint: .topLeading, endPoint: .bottomTrailing))
-        let view = NSHostingView(rootView: picture)
-        view.appearance = NSAppearance(named: .aqua)
-        view.frame.size = view.fittingSize
-        save(view, to: "\(folder)/screenshot.png")
     }
 
     /// Frozen moments of each loading animation.
