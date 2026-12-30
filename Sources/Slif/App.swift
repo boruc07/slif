@@ -7,6 +7,9 @@ struct SlifApp {
     static func main() {
         MainActor.assumeIsolated {
             let app = NSApplication.shared
+            if CommandLine.arguments.contains("--quality") {
+                return Quality.run()
+            }
             if CommandLine.arguments.contains("--bench") {
                 return Bench.run(send: CommandLine.arguments.contains("--run"))
             }
