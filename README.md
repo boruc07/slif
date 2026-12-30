@@ -23,6 +23,20 @@ An extra instruction typed in the panel always runs as Better flow.
 Select text first, or leave nothing selected to fix the whole field (not in Notion).
 Shortcuts can be changed in Settings → General.
 
+## See it in action
+
+**Fix** (⌃⌥F) corrects the errors and leaves your wording alone:
+
+![Fix correcting an email in Gmail](docs/fix.gif)
+
+**Better flow** (⌃⌥B) rewrites for readability:
+
+![Better flow rewriting a Slack message](docs/better-flow.gif)
+
+**Concise**, then an extra instruction ("Friendlier"), both from the panel (⌃⌥E):
+
+![A Slack message shortened and then made friendlier](docs/concise.gif)
+
 ## Install
 
 There is no download: you build the app on your own Mac, which takes a few minutes.
