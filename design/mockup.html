@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Slif app mockup</title>
+<meta name="claude:search" content="Clickable mockup of a Mac menu bar app that fixes or rewrites the text you are typing. A simulated Mac desktop with chat, email and notes windows lets you try the shortcuts, the menu bar panel, the extra instruction box and the settings window. Also a prototype of an AI writing assistant.">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#161518);--ink:light-dark(#1b1a1f,#f2f0f5);--dim:light-dark(#5f5c68,#a9a5b3);--line:light-dark(#dedce3,#38353f);--win:light-dark(#fff,#211f25);--side:light-dark(#f3f2f5,#1a181d);--glass:light-dark(#faf9fb,#2b2930);--hi:light-dark(#ecebf0,#3a3742);--acc:#a5506f;--acctxt:light-dark(#8d3f5c,#dba3b7)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 -apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,system-ui,sans-serif;overflow-x:clip}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
+main{max-width:1160px;margin:auto;padding:24px 16px 48px}
+h1{font-size:30px;line-height:1.1;margin:0 0 6px;letter-spacing:-.02em}
+main>p{margin:0 0 16px;color:var(--dim);max-width:68ch}
+kbd{font:inherit;font-size:13px;color:var(--dim);white-space:nowrap}
+p kbd,li kbd{color:var(--ink);border:1px solid var(--line);border-radius:5px;padding:1px 6px}
+#screen{color:var(--ink);position:relative;height:620px;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#2f3448;font-size:14px;isolation:isolate}
+#screen>svg{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+#bar{height:32px;display:flex;align-items:center;gap:16px;padding:0 12px;background:#fffffff0;color:#1b1a1f;font-size:13px;position:relative;z-index:5}
+#bar .r{margin-left:auto;display:flex;align-items:center;gap:12px;white-space:nowrap}
+#ico{display:grid;place-items:center;width:38px;height:28px;border-radius:6px;color:#1b1a1f}
+#ico:hover,#ico.on{background:#0002}
+#ico.ok{color:#8d3f5c}#ico.err{color:#c2410c}
+.win{position:absolute;inset:52px 5% 28px;background:var(--win);border-radius:12px;box-shadow:0 18px 50px #0006;overflow:hidden;display:flex;flex-direction:column}
+.top{height:38px;display:flex;align-items:center;gap:8px;padding:0 14px;border-bottom:1px solid var(--line);font-weight:600;flex:none}
+.top i{width:12px;height:12px;border-radius:50%;background:#ff5f57}.top i+i{background:#febc2e}.top i+i+i{background:#28c840;margin-right:8px}
+.body{flex:1;display:flex;min-height:0}
+.body aside{width:150px;background:var(--side);padding:12px;color:var(--dim);flex:none;line-height:2}
+.body aside b{color:var(--ink)}
+.doc{flex:1;display:flex;flex-direction:column;padding:16px 18px;overflow:auto}
+.doc p{margin:0 0 10px}.doc small{color:var(--dim);font-size:13px}
+.m{display:flex;gap:10px}.m i{width:34px;height:34px;border-radius:8px;flex:none}.doc h2{margin:0 0 12px;font-size:26px}
+#ta{min-height:0;width:100%;resize:none;border:1px solid var(--line);border-radius:10px;padding:12px;background:transparent;line-height:1.5;font-size:16px;flex:none;height:140px;margin-top:auto}
+.email #ta{height:220px;margin-top:0}.notes #ta{border-color:transparent;padding:0;height:150px;margin:0;border-radius:4px}
+
+.float{position:absolute;z-index:10;background:var(--panel);border:1px solid var(--edge);box-shadow:var(--sh);color:var(--ink)}
+#screen{--ease:cubic-bezier(.2,.9,.25,1);--sh:0 1px 2px #0002,0 14px 44px #0005}
+[data-look=glass]{--panel:linear-gradient(160deg,light-dark(#ffffff9c,#ffffff24),light-dark(#f4f3f78a,#ffffff0d) 45%,light-dark(#ffffff94,#ffffff17)),light-dark(#f4f3f74d,#26242c8c);--edge:light-dark(#ffffffb0,#ffffff38);--sh:inset 0 1px 0 light-dark(#fff,#ffffff59),inset 0 0 14px light-dark(#ffffff80,#ffffff12),0 0 0 .5px light-dark(#0002,#0008),0 14px 40px #0004;--hl:light-dark(#1b1a1f14,#ffffff22);--rad:22px;--hr:13px}
+[data-look=glass]{--dim:light-dark(#4c4955,#c3bfcb)}[data-look=glass] .float{backdrop-filter:blur(12px) saturate(1.7);-webkit-backdrop-filter:blur(12px) saturate(1.7)}
+[data-look=command]{--panel:#17161a;--edge:#403d47;--hl:#322f39;--rad:14px;--hr:8px}
+[data-look=command] .float{color-scheme:dark;--ink:#f4f2f7;--dim:#a9a5b3;--line:#322f39;--acctxt:#dba3b7}
+[data-look=tiles]{--panel:light-dark(#fff,#1d1b21);--edge:light-dark(#0000,#38353f);--hl:light-dark(#f0eff3,#322f39);--rad:26px;--hr:12px}
+#pill{display:flex;align-items:center;gap:6px;padding:0 10px;border-radius:99px;height:26px;white-space:nowrap;overflow:hidden;font-weight:500;font-size:13px;transition:opacity .2s}#pill.out{opacity:0}#pill.msg{height:34px;padding:0 14px}
+#pill>*{flex:none}#pill svg{width:14px;height:14px}#pill .wave{height:12px}#pill .wave s{height:10px;width:2.5px}
+#pill button{color:var(--acctxt);font-weight:600;padding:4px 0 4px 4px}#pill em{font-style:normal;color:var(--dim)}
+#pill .tick path{stroke-dasharray:20;animation:draw .28s var(--ease)}@keyframes draw{from{stroke-dashoffset:20}}
+[data-look=command] #pill{border-radius:10px;height:36px}
+[data-look=glass] #pill{background:var(--c,var(--panel));color:var(--ci,var(--ink));border-color:transparent}[data-look=glass] #pill *{color:inherit;border-color:transparent}
+[data-look=glass] #pill button{text-decoration:underline;text-underline-offset:3px}
+.wave{display:inline-flex;gap:3px;align-items:center;height:16px}.wave s{width:3px;height:14px;border-radius:3px;background:currentColor;animation:wv .9s infinite ease-in-out}.wave s:nth-child(2){animation-delay:.12s}.wave s:nth-child(3){animation-delay:.24s}.wave s:nth-child(4){animation-delay:.36s}
+@keyframes wv{0%,100%{transform:scaleY(.35)}50%{transform:scaleY(1)}}
+.dots{display:inline-flex;gap:3px}.dots s{width:5px;height:5px;border-radius:50%;background:currentColor;animation:d 1s infinite}.dots s:nth-child(2){animation-delay:.15s}.dots s:nth-child(3){animation-delay:.3s}
+@keyframes d{50%{opacity:.2}}
+#panel{width:340px;max-width:calc(100% - 16px);padding:12px;border-radius:var(--rad)}
+#panel .inp{display:flex;align-items:center;gap:8px;padding:2px 8px 0}
+#panel input{flex:1;border:0;outline:0;background:none;padding:6px 0;font-size:18px;letter-spacing:-.01em}
+#panel input::placeholder{color:var(--dim)}
+.chips{display:flex;align-items:center;gap:6px;margin:6px 6px 12px}.chips button{background:var(--hl);border-radius:99px;padding:4px 11px;font-size:13px}.chips kbd{margin-left:auto}
+#modes{position:relative;display:grid;gap:2px}
+#hl{position:absolute;left:0;top:0;background:var(--hl);border-radius:var(--hr);transition:transform .14s var(--ease),width .14s var(--ease),height .14s var(--ease)}
+.item{position:relative;display:flex;width:100%;text-align:left;align-items:center;padding:9px 11px;border-radius:var(--hr);gap:12px}
+.item svg{width:20px;height:20px;flex:none;color:var(--dim)}.item.main svg{color:var(--acctxt)}
+.item span{flex:1;font-weight:500}.item small{display:block;color:var(--dim);font-size:13px;font-weight:400}
+.item.set span{font-weight:400;color:var(--dim)}.item.main.set span{color:var(--ink)}
+.item:active,.chips button:active{transform:scale(.98)}
+.foot{display:flex;justify-content:space-between;gap:8px;padding:10px 11px 2px;color:var(--dim);font-size:13px}
+[data-look=command] #panel{width:420px;padding:8px}[data-look=command] #hl{transition:none}
+[data-look=command] .inp{padding:4px 11px 0}[data-look=command] .chips{margin:4px 11px 0;padding-bottom:10px}[data-look=command] #modes{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:8px 0}
+[data-look=command] .chips button{border-radius:6px}
+[data-look=command] .item{padding:8px 11px}[data-look=command] .item small{display:inline;margin-left:10px}[data-look=command] .foot{padding:8px 11px 2px}
+[data-look=tiles] #panel{width:372px;padding:16px}[data-look=tiles] #modes{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}[data-look=tiles] #hl{display:none}
+[data-look=tiles] .tile{--c:#8c4560;flex-direction:column;align-items:flex-start;justify-content:space-between;height:122px;padding:12px;gap:4px;border-radius:16px;background:color-mix(in srgb,var(--c) 13%,var(--panel));transition:background .14s var(--ease),transform .14s var(--ease)}
+[data-look=tiles] .tile[data-m=flow]{--c:#524c87}[data-look=tiles] .tile[data-m=concise]{--c:#80553a}
+[data-look=tiles] .tile svg{color:light-dark(var(--c),color-mix(in srgb,var(--c) 45%,#fff));width:24px;height:24px}[data-look=tiles] .tile span{flex:none}[data-look=tiles] .tile small{line-height:1.25;margin-top:2px;min-height:49px}[data-look=tiles] .tile kbd{display:none}
+[data-look=tiles] .tile.main{background:var(--c);transform:translateY(-2px)}[data-look=tiles] .tile.main *{color:#fff}
+[data-look=tiles] .set{grid-column:1/-1;padding:6px 11px}[data-look=tiles] .set.main{background:var(--hl)}
+#set{inset:44px 8% 16px;z-index:12}
+#set nav{display:flex;gap:4px;padding:8px 14px;border-bottom:1px solid var(--line)}
+#set{color:var(--ink)}#set nav button,.seg button{padding:6px 12px;border-radius:7px}
+#set nav [aria-pressed=true]{background:var(--hi);font-weight:600}
+#set section{flex:1;overflow:auto;padding:14px 18px}
+#set section>div,#set section>label{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:10px 0;border-bottom:1px solid var(--line)}
+#set small{display:block;color:var(--dim);font-size:13px}
+#set textarea{width:100%;height:215px;border:1px solid var(--line);border-radius:8px;background:transparent;padding:10px;font-size:14px;line-height:1.5;resize:vertical;margin-top:10px}
+#set input[type=checkbox]{width:20px;height:20px;accent-color:var(--acc);flex:none}
+.key{border:1px solid var(--line);border-radius:7px;padding:4px 10px;white-space:nowrap}
+.close{margin-left:auto;padding:4px 10px;font-weight:600;color:var(--acctxt)}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px 28px;margin:20px 0 28px}
+.opts b{display:block;font-size:14px;margin-bottom:6px}
+.seg{display:flex;background:var(--side);border:1px solid var(--line);border-radius:10px;padding:3px}
+.seg button{flex:1;min-height:38px;font-size:14px;padding:4px 6px}
+.seg [aria-pressed=true]{background:light-dark(#fff,#46424f);box-shadow:0 1px 4px #0003;font-weight:600}
+h2.t{font-size:20px;margin:0 0 8px}ol{margin:0;padding-left:22px;max-width:75ch}li{margin:7px 0}
+[hidden]{display:none!important}
+@media(max-width:640px){.body aside,.app-menu{display:none}.win{inset:44px 8px 12px}#set{inset:40px 6px 8px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<main>
+<h1>Slif app mockup</h1>
+<p>A pretend Mac desktop you can use. Press <kbd>⌃⌥E</kbd> to open the panel or <kbd>⌃⌥F</kbd> to fix the message. The AI answers are canned samples.</p>
+
+<div id="screen" data-look="glass">
+<svg viewBox="0 0 1160 620" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path fill="#444a63" d="M0 210C230 90 430 280 680 190s330-90 480-20v450H0z"/><path fill="#76647f" d="M0 360c200-90 390 70 610 0s360-110 550-10v270H0z"/><path fill="#b58d8b" d="M0 500c260-80 430 50 680-10s330-40 480 10v120H0z"/></svg>
+<div id="bar"><b id="appname"></b><span class="app-menu">File</span><span class="app-menu">Edit</span><span class="app-menu">View</span><div class="r"><button id="ico" aria-label="Open Slif"></button><span>Wed 30 Dec</span><span>10:24</span></div></div>
+<div class="win" id="win"></div>
+<div class="float" id="pill" role="status" hidden></div>
+<div class="float" id="panel" hidden></div>
+<div class="win" id="set" role="dialog" aria-label="Settings" hidden></div>
+</div>
+
+<div class="opts" id="opts"></div>
+
+<h2 class="t">Things to try</h2>
+<ol>
+<li><b>Fix:</b> click into the message and press <kbd>⌃⌥F</kbd>. <kbd>⌘Z</kbd> brings the original back. Press it again to see what happens when nothing is wrong.</li>
+<li><b>Better flow:</b> press <kbd>⌃⌥B</kbd>. The text is reorganised, not only corrected.</li>
+<li><b>Part of a message:</b> select a few words first. Only those change.</li>
+<li><b>Extra instruction:</b> press <kbd>⌃⌥E</kbd>, type "friendlier" and press Return.</li>
+<li><b>No mouse:</b> in that panel, <kbd>↑</kbd> <kbd>↓</kbd> choose a mode, <kbd>⇥</kbd> fills in a suggestion, <kbd>↩</kbd> runs it and <kbd>esc</kbd> closes it.</li>
+<li><b>Mouse only:</b> click the pen icon, then pick a mode.</li>
+<li><b>Notion:</b> switch to it and press <kbd>⌃⌥F</kbd> with nothing selected. It asks you to select text, so it can't rewrite a whole page.</li>
+<li><b>Settings:</b> open them from the pen icon to see the editable prompt.</li>
+</ol>
+</main>
+<script>
+{
+const $=id=>document.getElementById(id), scr=$('screen');
+const A={
+slack:{name:'Slack',cls:'chat',
+ o:"hey @alex, the nightly job for sales export failed again tonight :pray: i think its because the token have expired but im not sure. can you take a look when you will have a moment? it block APP-42 and we should of finish it today",
+ fix:"hey @alex, the nightly job for sales export failed again tonight :pray: I think it's because the token has expired but I'm not sure. Can you take a look when you have a moment? It blocks APP-42 and we should have finished it today",
+ flow:"hey @alex, the nightly job for sales export failed again tonight :pray:\n\nI think it's because the token has expired but I'm not sure. It blocks APP-42, which we should have finished today, so can you take a look when you have a moment?",
+ concise:"hey @alex, the nightly job for sales export failed again tonight :pray: Probably an expired token. It blocks APP-42, which was due today - can you take a look?",
+ friendly:"hey @alex, hope your day is going well! The nightly job for Sales export failed again tonight :pray: I think the token has expired but I'm not sure. Could you take a look when you have a moment? It blocks APP-42, which we should have finished today. Thanks a lot!",
+ html:'<aside><b>Channels</b><br># general<br><b># product-team</b><br># random</aside><div class="doc">'+[['#5f7fa8','Ola','9:41','Morning! The weekly report is out, numbers for December look good'],['#b0805a','Sam','9:44','Nice, I will add the country split after lunch'],['#5f7fa8','Ola','9:58','Is the Sales dashboard up to date? I need it for the board deck'],['#b0805a','Sam','10:02','Should be, let me check'],['#6d9079','Kuba','10:15','I saw some alerts from the export last night, not sure if it is related']].map(m=>`<p class="m"><i style="background:${m[0]}"></i><span><b>${m[1]}</b> <small>${m[2]}</small><br>${m[3]}</span></p>`).join('')+'<textarea id="ta" spellcheck="false" aria-label="Message"></textarea></div>',title:'# product-team'},
+email:{name:'Chrome',cls:'email',
+ o:"Hi Anna,\n\nthanks for sending the numbers, I looked on them yesterday and they looks good. One thing what I'm missing is the split by country, could you add it before friday? We need it for the board meeting and I dont want to do it in last minute",
+ fix:"Hi Anna,\n\nthanks for sending the numbers, I looked at them yesterday and they look good. One thing that I'm missing is the split by country, could you add it before Friday? We need it for the board meeting and I don't want to do it at the last minute",
+ flow:"Hi Anna,\n\nthanks for sending the numbers, I looked at them yesterday and they look good.\n\nThe one thing I'm missing is the split by country. We need it for the board meeting and I don't want to do it at the last minute, so could you add it before Friday?",
+ concise:"Hi Anna,\n\nthanks for the numbers, they look good. I'm only missing the split by country - could you add it before Friday? We need it for the board meeting and I don't want to do it at the last minute",
+ friendly:"Hi Anna,\n\nthanks so much for sending the numbers! I looked at them yesterday and they look good. The one thing I'm missing is the split by country, could you add it before Friday? We need it for the board meeting and I don't want to do it at the last minute. Really appreciate your help!",
+ html:'<div class="doc"><p><small>To</small> Anna &nbsp; <small>Subject</small> Re: Q4 numbers</p><textarea id="ta" spellcheck="false" aria-label="Email"></textarea><p style="margin-top:14px"><small>On Tue, Anna wrote:<br>&gt; Hi, here are the Q4 numbers. Let me know if anything is missing.<br>(The quoted thread stays as it is)</small></p></div>',title:'Reply'},
+notes:{name:'Notion',cls:'notes',sel:1,
+ o:"Na spotkaniu ustaliliśmy że przenosimy dashboard do Postgresa w przyszłym tygodniu. Trzeba jeszcze sprawdzić czy wszystkie raporty sie zgadzają bo ostatnio był problem z datami",
+ fix:"Na spotkaniu ustaliliśmy, że przenosimy dashboard do Postgresa w przyszłym tygodniu. Trzeba jeszcze sprawdzić, czy wszystkie raporty się zgadzają, bo ostatnio był problem z datami",
+ flow:"Na spotkaniu ustaliliśmy, że w przyszłym tygodniu przenosimy dashboard do Postgresa.\n\nOstatnio był problem z datami, więc trzeba jeszcze sprawdzić, czy wszystkie raporty się zgadzają",
+ concise:"Na spotkaniu ustaliliśmy, że w przyszłym tygodniu przenosimy dashboard do Postgresa. Trzeba jeszcze sprawdzić raporty, bo ostatnio był problem z datami",
+ friendly:"Na spotkaniu ustaliliśmy, że w przyszłym tygodniu przenosimy dashboard do Postgresa! Trzeba jeszcze tylko sprawdzić, czy wszystkie raporty się zgadzają, bo ostatnio był problem z datami",
+ html:'<aside><b>Workspace</b><br>Roadmap<br><b>Meeting notes</b><br>Ideas</aside><div class="doc"><h2>Migracja dashboardu</h2><textarea id="ta" spellcheck="false" aria-label="Page text"></textarea><p>Do zrobienia</p><p><small>☐ Lista raportów do sprawdzenia<br>☐ Termin z zespołem</small></p></div>',title:'Meeting notes'}};
+// Word-level fixes, used when only part of a sample is selected
+const W=[[/\bfriday\b/g,'Friday'],[/\bi think its\b/g,"I think it's"],[/\bits because/g,"it's because"],[/token have/g,'token has'],[/\bim\b/g,"I'm"],[/when you will have/g,'when you have'],[/it block\b/g,'it blocks'],[/should of finish\b/g,'should have finished'],[/looked on/g,'looked at'],[/they looks/g,'they look'],[/thing what/g,'thing that'],[/friday/g,'Friday'],[/dont/g,"don't"],[/in last minute/g,'at the last minute'],[/ustaliliśmy że/g,'ustaliliśmy, że'],[/Postgresa/g,'Postgresa'],[/sprawdzić czy/g,'sprawdzić, czy'],[/\bsie\b/g,'się'],[/zgadzają bo/g,'zgadzają, bo']];
+const M={fix:['Fix','Typos and errors only','⌃⌥F','Fixed'],flow:['Better flow','Rewrites for readability','⌃⌥B','Rewritten'],concise:['Concise','Same meaning, shorter','','Shortened']};
+const PEN='<svg width="19" height="19" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.5 3.5l4 4L8 16l-5 1 1-5z"/><path d="M12 17h5"/></svg>',OK='<svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg>',DOTS='<span class="dots"><s></s><s></s><s></s></span>';
+const st={app:'slack',done:'count',look:'glass',mode:matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light',sim:'ok',whole:true,tab:'General',pm:'rules'},text={};
+let busy=0,timer,last;
+const RULES=`1. Never use em dashes (—). Always use regular hyphens (-) instead
+2. Do not add a period at the end of the last sentence. A final question mark, emoji, or emoji code is fine to keep
+3. Sound human. Do not over-polish the message
+4. Go easy on commas. Only add them where their absence creates genuine confusion, or before "so"/"but" when it separates two full clauses
+5. Preserve the user's vocabulary
+6. Keep contractions if present
+7. Do not add greetings, sign-offs, or pleasantries that were not in the original
+8. Respect intentional formatting
+9. Do not capitalize words for emphasis unless the original did so
+10. Match the message length
+11. Keep Slack emoji codes and @mentions exactly as written
+12. Write in the same language as the input
+13. Keep code fences and quote markers wrapped around the input`;
+const P={rules:RULES,fix:`* Fix grammatical errors, typos, and wrong tense usage
+* Fix subject-verb agreement issues
+* Fix misused words
+* Fix missing or wrong articles and prepositions, and basic punctuation errors
+* Fix capitalization of proper nouns and tools and ticket IDs
+* Keep the original structure, wording, and style as close as possible
+* Only change what is actually wrong`,flow:`* Rewrite the message for better readability and logical flow
+* You may reorganize sentences and paragraphs
+* You must keep all the original content and meaning
+* Try to preserve the author's voice and style
+* Improve transitions between ideas where needed
+* Split into short paragraphs where it helps
+* Do not add new facts or opinions`,concise:`* Shorten the message while keeping all key content and meaning
+* Remove redundancy, filler words, and unnecessary qualifiers
+* Combine sentences where it makes sense
+* Be aggressive about cutting but never cut actual substance`};
+
+const V=d=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+const I={fix:V('<path d="M4 13l4.5 4.5L20 6"/>'),flow:V('<path d="M3 8c3-3 6-3 9 0s6 3 9 0M3 16c3-3 6-3 9 0s6 3 9 0"/>'),concise:V('<path d="M4 7h16M7 12h10M10 17h4"/>'),gear:V('<path d="M4 8h9M19 8h1M4 16h1M11 16h9"/><circle cx="16" cy="8" r="2.5"/><circle cx="8" cy="16" r="2.5"/>')};
+const TICK=OK.replace('<svg','<svg class="tick"'),WAVE='<span class="wave"><s></s><s></s><s></s><s></s></span>',C={fix:'#8c4560',flow:'#524c87',concise:'#80553a'},S=['Friendlier','Extra concise'];
+let sel=0,moved=false,sug=0;
+// Number of separate edits between two texts (word diff)
+function edits(a,b){a=a.split(/\s+/);b=b.split(/\s+/);const L=Array.from({length:a.length+1},()=>Array(b.length+1).fill(0));for(let i=a.length-1;i>=0;i--)for(let j=b.length-1;j>=0;j--)L[i][j]=a[i]===b[j]?L[i+1][j+1]+1:Math.max(L[i+1][j],L[i][j+1]);let i=0,j=0,n=0,on=false;while(i<a.length||j<b.length){if(i<a.length&&j<b.length&&a[i]===b[j]){i++;j++;on=false}else{if(!on)n++;on=true;if(j>=b.length||(i<a.length&&L[i+1][j]>=L[i][j+1]))i++;else j++}}return n}
+const icon=s=>{const i=$('ico');i.className=s||'';i.innerHTML=s==='busy'?DOTS:s==='ok'?OK:s==='err'?'<b>!</b>':PEN};
+const at=(el,x,y)=>{el.hidden=false;el.style.left=Math.max(8,Math.min(x,scr.clientWidth-el.offsetWidth-8))+'px';el.style.top=Math.max(38,Math.min(y,scr.clientHeight-el.offsetHeight-8))+'px'};
+const field=()=>{const a=$('ta').getBoundingClientRect(),b=scr.getBoundingClientRect();return{x:a.left-b.left,y:a.top-b.top}};
+const closeAll=()=>{$('panel').hidden=true;$('ico').classList.remove('on')};
+const hide=()=>{const p=$('pill');p.classList.add('out');timer=setTimeout(()=>p.hidden=true,200)};
+// kind: 'work' while running, 'done' for results, 'msg' for problems that need reading
+function pill(html,ms,mode,kind='msg'){clearTimeout(timer);const p=$('pill'),was=p.hidden?0:p.offsetWidth;if(kind==='done'&&st.done==='none'||kind==='work'&&st.done==='none'){p.hidden=true;return}
+ p.className='float'+(kind==='msg'?' msg':'');p.innerHTML=html;if(mode){p.style.setProperty('--c',C[mode]);p.style.setProperty('--ci','#fff')}else{p.style.removeProperty('--c');p.style.removeProperty('--ci')}const f=field();p.hidden=false;at(p,f.x+8,f.y-p.offsetHeight-6);
+ if(was&&!matchMedia('(prefers-reduced-motion:reduce)').matches)p.animate([{width:was+'px'},{width:p.offsetWidth+'px'}],{duration:180,easing:'cubic-bezier(.2,.9,.25,1)'});
+ if(ms)timer=setTimeout(hide,ms)}
+function answer(src,mode,ins){const a=A[st.app],known=[a.o,a.fix,a.flow,a.concise,a.friendly].includes(src);
+ if(known&&ins)return /friend|warm|nice|mi[łl]/i.test(ins)?a.friendly:/short|concise|brief|kr[óo]t/i.test(ins)?a.concise:a.flow;
+ if(src===a.o)return a[mode];if(known&&mode!=='fix')return a[mode];
+ return W.reduce((t,[r,x])=>t.replace(r,x),src)}
+function scope(){const t=$('ta'),n=t.value.slice(t.selectionStart,t.selectionEnd).trim();if(n){const c=n.split(/\s+/).length;return c+(c===1?' word':' words')+' selected'}return st.whole&&!A[st.app].sel?'Whole message':'Nothing selected'}
+function run(mode,ins=''){if(busy)return;closeAll();$('set').hidden=true;const t=$('ta');let s=t.selectionStart,e=t.selectionEnd;
+ if(s===e){if(!st.whole||A[st.app].sel){icon('err');setTimeout(()=>icon(),1800);t.focus();return pill('Select some text first',2400)}s=0;e=t.value.length}
+ const src=t.value.slice(s,e),app=st.app;busy=1;icon('busy');pill(WAVE,0,mode,'work');
+ setTimeout(()=>{busy=0;if(app!==st.app){icon();$('pill').hidden=true;return}
+  if(st.sim==='off'){last=[mode,ins];icon('err');pill("Can't reach Claude. Your text is unchanged <button data-a=retry>Retry</button>",0);return}
+  const out=answer(src,mode,ins);icon('ok');setTimeout(()=>busy||icon(),1400);
+  if(out===src){t.focus();return pill(TICK+(st.done==='tick'?'':' Already good'),st.done==='tick'?700:1200,mode,'done')}
+  last=t.value;t.setRangeText(out,s,e,'end');text[app]=t.value;t.focus();
+  const n=edits(src,out);pill(TICK+(st.done==='tick'?'':mode==='fix'&&!ins?' '+n+(n===1?' fix':' fixes'):' '+(ins?'Rewritten':M[mode][3])),st.done==='tick'?700:1200,mode,'done')},st.sim==='slow'?3500:900)}
+function undo(){if(typeof last!=='string')return false;$('ta').value=text[st.app]=last;last=null;$('pill').hidden=true;icon();$('ta').focus();return true}
+const items=()=>[...document.querySelectorAll('#modes .item')];
+function marks(){const v=$('ins').value.trim();if(!moved)sel=v?1:0;items().forEach((b,i)=>{b.classList.toggle('main',i===sel);b.querySelector('kbd').textContent=i===sel?'↩':v?'':M[b.dataset.m]?.[2]||''});
+ const b=items()[sel],h=$('hl');h.style.width=b.offsetWidth+'px';h.style.height=b.offsetHeight+'px';h.style.transform=`translate(${b.offsetLeft}px,${b.offsetTop}px)`}
+function panel(near){closeAll();$('pill').hidden=true;sel=0;moved=false;sug=S.length;const p=$('panel');
+ p.innerHTML=`<div class="inp"><input id="ins" aria-label="Extra instruction" placeholder="Extra instruction" autocomplete="off"></div><div class="chips">${S.map(c=>`<button data-c="${c}">${c}</button>`).join('')}<kbd>⇥</kbd></div><div id="modes"><div id="hl"></div>`+Object.entries(M).map(([k,m])=>`<button class="item tile" data-m="${k}">${I[k]}<span>${m[0]}<small>${m[1]}</small></span><kbd></kbd></button>`).join('')+`<button class="item set" data-a="settings">${I.gear}<span>Settings</span><kbd></kbd></button></div><div class="foot"><span>${scope()}</span><span>↑↓ choose &nbsp; ↩ run</span></div>`;
+ p.hidden=false;const f=field();near?at(p,f.x+10,f.y-p.offsetHeight-8):(at(p,$('ico').offsetLeft-150,40),$('ico').classList.add('on'));$('hl').style.transition='none';marks();void p.offsetWidth;$('hl').style.transition='';$('ins').focus({preventScroll:true})}
+function settings(){closeAll();$('pill').hidden=true;const w=$('set'),row=(a,b,c)=>`<div><span>${a}${b?`<small>${b}</small>`:''}</span>${c}</div>`;
+ const body={General:row('Fix','','<span class="key">⌃⌥F</span>')+row('Better flow','','<span class="key">⌃⌥B</span>')+row('Extra instruction','','<span class="key">⌃⌥E</span>')+`<label><span>Fix the whole field when nothing is selected<small>Turn off to require a selection everywhere</small></span><input type="checkbox" id="whole" ${st.whole?'checked':''}></label>`+row('Always require a selection in','Protects long pages from being rewritten','<span class="key">Notion</span>')+'<label><span>Start when I log in</span><input type="checkbox" id="login" checked></label>',
+ Prompt:`<span class="seg">${[['rules','Shared rules'],['fix','Fix'],['flow','Better flow'],['concise','Concise']].map(([k,n])=>`<button data-p="${k}" aria-pressed="${st.pm===k}">${n}</button>`).join('')}</span><textarea id="pt" aria-label="Prompt text"></textarea><div style="border:0"><small>${st.pm==='rules'?'These rules apply to every mode':'Used together with the shared rules'}</small><button data-a="reset" class="close">Reset to default</button></div>`,
+ AI:row('Provider','','<span class="key">Claude</span>')+row('Model','Smallest and cheapest','<span class="key">Haiku 5.5</span>')+row('API key','Stored in your Mac\'s Keychain','<span class="key">••••••••••••</span>')+row('Connection','','<span class="key">Test</span>')};
+ w.innerHTML=`<div class="top"><i></i><i></i><i></i>Settings<button class="close" data-a="closeset">Done</button></div><nav>${Object.keys(body).map(k=>`<button data-t="${k}" aria-pressed="${st.tab===k}">${k}</button>`).join('')}</nav><section>${body[st.tab]}</section>`;w.hidden=false;if($('pt'))$('pt').value=mine[st.pm]}
+const mine={...P};
+function app(){const a=A[st.app];$('appname').textContent=a.name;$('win').className='win '+a.cls;$('win').innerHTML=`<div class="top"><i></i><i></i><i></i>${a.title}</div><div class="body">${a.html}</div>`;$('ta').value=text[st.app]??a.o;last=null;$('pill').hidden=true;closeAll();if(!busy)icon()}
+const O=[['done','When it finishes, show',[['count','Label'],['tick','Tick'],['none','Nothing']]],['mode','Appearance',[['light','Light'],['dark','Dark']]],['app','App',[['slack','Slack'],['email','Email'],['notes','Notion']]],['sim','Pretend the AI is',[['ok','Working'],['slow','Slow'],['off','Offline']]]];
+function look(){scr.dataset.look=st.look;scr.style.colorScheme=st.mode}
+function opts(){$('opts').innerHTML=O.map(([k,n,v])=>`<div role="group" aria-label="${n}"><b>${n}</b><span class="seg">${v.map(([i,l])=>`<button data-o="${k}" data-v="${i}" aria-pressed="${st[k]===i}">${l}</button>`).join('')}</span></div>`).join('')+`<div><b>Start again</b><span class="seg"><button data-a="restart">Restore the sample text</button></span></div>`}
+
+document.addEventListener('mousedown',e=>{if(e.target.closest('button'))e.preventDefault()});
+document.addEventListener('click',e=>{const b=e.target.closest('button'),d=b?.dataset||{};
+ if(!b){if(!e.target.closest('.float'))closeAll();return}
+ if(b.id==='ico'){return $('panel').hidden?panel():closeAll()}
+ if(d.o){st[d.o]=d.v;opts();look();if(d.o==='app')app();else if(d.o==='look'||d.o==='mode'){if($('set').hidden)panel(true)}else closeAll();return}
+ if(d.m)return run(d.m,$('panel').hidden?'':$('ins').value.trim());
+ if(d.c){$('ins').value=d.c;sug=S.indexOf(d.c);marks();$('ins').focus();return}
+ if(d.t){st.tab=d.t;return settings()}if(d.p){st.pm=d.p;return settings()}
+ ({undo,retry:()=>Array.isArray(last)&&run(...last),settings,closeset:()=>{$('set').hidden=true},reset:()=>{mine[st.pm]=P[st.pm];settings()},restart:()=>{delete text[st.app];$('set').hidden=true;app()}})[d.a]?.()});
+document.addEventListener('input',e=>{const t=e.target;if(t.id==='ins')marks();if(t.id==='ta'){text[st.app]=t.value;last=null}if(t.id==='pt')mine[st.pm]=t.value;if(t.id==='whole')st.whole=t.checked});
+document.addEventListener('keydown',e=>{
+ if(e.ctrlKey&&e.altKey&&!e.metaKey){const f={KeyF:()=>run('fix'),KeyB:()=>run('flow'),KeyE:()=>panel(true)}[e.code];if(f){e.preventDefault();$('set').hidden=true;f()}return}
+ if(e.key==='Escape'){if(!$('panel').hidden){closeAll();$('ta').focus()}else $('set').hidden=true}
+ if(e.target.id==='ins'&&!e.isComposing){const k=e.key,n=items().length,empty=!e.target.value&&st.look==='tiles',go=k==='ArrowDown'||(empty&&k==='ArrowRight')?1:k==='ArrowUp'||(empty&&k==='ArrowLeft')?-1:0;
+  if(go){e.preventDefault();sel=(sel+go+n)%n;moved=true;marks()}
+  else if(k==='Tab'){e.preventDefault();sug=(sug+(e.shiftKey?-1:1)+S.length+1)%(S.length+1);e.target.value=S[sug]||'';marks()}
+  else if(k==='Enter'){e.preventDefault();items()[sel].click()}}
+ if((e.metaKey||e.ctrlKey)&&!e.shiftKey&&!e.altKey&&e.code==='KeyZ'&&e.target.id==='ta'&&undo())e.preventDefault()});
+opts();look();app();panel(true);
+}
+</script>
+</body>
+</html>
